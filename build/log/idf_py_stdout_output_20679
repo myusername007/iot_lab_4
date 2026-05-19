@@ -1,0 +1,18 @@
+[  0%] Generating ../../partition_table/partition-table.bin
+[  0%] Generating project_elf_src_esp32s3.c
+[  0%] Generating /Users/root7/iot_lab_4/build/esp-idf/esp_system/ld/memory.ld linker script...
+[  0%] Built target custom_bundle
+[  0%] Generating /Users/root7/iot_lab_4/build/esp-idf/esp_system/ld/sections.ld.in linker script...
+Failed to create SPIFFS image for partition 'www'.  Check project configuration if using the correct partition table file.
+[  0%] Built target _project_elf_src
+[  0%] Built target sections.ld.in
+[  0%] Built target memory.ld
+Partition table binary generated. Contents:
+*******************************************************************************
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,24K,
+phy_init,data,phy,0xf000,4K,
+factory,app,factory,0x10000,1M,
+*******************************************************************************
+[  0%] Built target partition_table_bin

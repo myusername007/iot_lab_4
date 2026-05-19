@@ -1,0 +1,8 @@
+CMake Error at /Users/root7/esp/esp-idf/tools/cmake/scripts/fail.cmake:3 (message):
+  Failing the build (see errors on lines above)
+
+
+make[2]: *** [esp-idf/main/CMakeFiles/spiffs_www_bin] Error 1
+make[1]: *** [esp-idf/main/CMakeFiles/spiffs_www_bin.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+make: *** [all] Error 2

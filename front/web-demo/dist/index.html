@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Light Control</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0f0f0f;
+    color: #eee;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 32px;
+  }
+
+  h1 { font-size: 1.2rem; letter-spacing: 4px; color: #888; text-transform: uppercase; }
+
+  #bulb {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #222;
+    box-shadow: 0 0 0px #000;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 280px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .row label {
+    width: 60px;
+    font-size: 0.85rem;
+    color: #888;
+  }
+
+  input[type=range] {
+    flex: 1;
+    accent-color: #fff;
+    height: 4px;
+    cursor: pointer;
+  }
+
+  .val {
+    width: 36px;
+    text-align: right;
+    font-size: 0.85rem;
+    color: #ccc;
+  }
+
+  button {
+    margin-top: 8px;
+    padding: 12px;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+
+  button:hover { background: #ccc; }
+
+  #status {
+    font-size: 0.75rem;
+    color: #555;
+    min-height: 16px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Light Control</h1>
+
+<div id="bulb"></div>
+
+<div class="controls">
+  <div class="row">
+    <label>Red</label>
+    <input type="range" id="red" min="0" max="255" value="0">
+    <span class="val" id="redVal">0</span>
+  </div>
+  <div class="row">
+    <label>Green</label>
+    <input type="range" id="green" min="0" max="255" value="0">
+    <span class="val" id="greenVal">0</span>
+  </div>
+  <div class="row">
+    <label>Blue</label>
+    <input type="range" id="blue" min="0" max="255" value="0">
+    <span class="val" id="blueVal">0</span>
+  </div>
+
+  <button onclick="sendColor()">Send</button>
+</div>
+
+<div id="status"></div>
+
+<script>
+  const sliders = ['red', 'green', 'blue'];
+
+  sliders.forEach(id => {
+    const input = document.getElementById(id);
+    const val = document.getElementById(id + 'Val');
+    input.addEventListener('input', () => {
+      val.textContent = input.value;
+      updateBulb();
+    });
+  });
+
+  function updateBulb() {
+    const r = document.getElementById('red').value;
+    const g = document.getElementById('green').value;
+    const b = document.getElementById('blue').value;
+    const bulb = document.getElementById('bulb');
+    bulb.style.background = `rgb(${r},${g},${b})`;
+    const brightness = (Math.max(r, g, b) / 255) * 40;
+    bulb.style.boxShadow = `0 0 ${brightness}px rgb(${r},${g},${b})`;
+  }
+
+  function sendColor() {
+    const r = parseInt(document.getElementById('red').value);
+    const g = parseInt(document.getElementById('green').value);
+    const b = parseInt(document.getElementById('blue').value);
+
+    fetch('/api/v1/light/brightness', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ red: r, green: g, blue: b })
+    })
+    .then(res => res.text())
+    .then(() => {
+      document.getElementById('status').textContent = 'OK';
+    })
+    .catch(() => {
+      document.getElementById('status').textContent = 'Error';
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+/Users/root7/.espressif/tools/xtensa-esp-elf/esp-13.2.0_20240530/xtensa-esp-elf/bin/xtensa-esp32s3-elf-ar qc libmain.a CMakeFiles/__idf_main.dir/app_driver.c.obj CMakeFiles/__idf_main.dir/softap_example_main.c.obj CMakeFiles/__idf_main.dir/rest_server.c.obj
+/Users/root7/.espressif/tools/xtensa-esp-elf/esp-13.2.0_20240530/xtensa-esp-elf/bin/xtensa-esp32s3-elf-ranlib libmain.a

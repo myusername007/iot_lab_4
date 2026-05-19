@@ -1,0 +1,6 @@
+dependencies:
+  idf: ">=5.0.0"
+
+  espressif/led_indicator: "*"
+  espressif/button: "*"
+  espressif/rmaker_app_reset: "*"

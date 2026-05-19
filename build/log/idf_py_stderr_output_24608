@@ -1,0 +1,47 @@
+CMake Warning at /Users/root7/esp/esp-idf/tools/cmake/git_submodules.cmake:52 (message):
+  Git submodule components/openthread/openthread is out of date.  Run the
+  following command to fix: git submodule update --init --recursive
+Call Stack (most recent call first):
+  /Users/root7/esp/esp-idf/tools/cmake/build.cmake:80 (git_submodule_check)
+  /Users/root7/esp/esp-idf/tools/cmake/build.cmake:242 (__build_get_idf_git_revision)
+  /Users/root7/esp/esp-idf/tools/cmake/idf.cmake:52 (__build_init)
+  /Users/root7/esp/esp-idf/tools/cmake/project.cmake:29 (include)
+  CMakeLists.txt:11 (include)
+
+
+CMake Deprecation Warning at /Users/root7/esp/esp-idf/components/mbedtls/mbedtls/CMakeLists.txt:21 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Warning at /Users/root7/esp/esp-idf/tools/cmake/git_submodules.cmake:52 (message):
+  Git submodule components/openthread/openthread is out of date.  Run the
+  following command to fix: git submodule update --init --recursive
+Call Stack (most recent call first):
+  /Users/root7/esp/esp-idf/tools/cmake/build.cmake:80 (git_submodule_check)
+  /Users/root7/esp/esp-idf/tools/cmake/build.cmake:242 (__build_get_idf_git_revision)
+  /Users/root7/esp/esp-idf/tools/cmake/idf.cmake:52 (__build_init)
+  /Users/root7/esp/esp-idf/tools/cmake/project.cmake:29 (include)
+  CMakeLists.txt:61 (include)
+
+
+/Users/root7/iot_lab_4/main/app_driver.c: In function 'app_light_init':
+/Users/root7/iot_lab_4/main/app_driver.c:95:15: warning: unused variable 'err' [-Wunused-variable]
+   95 |     esp_err_t err = led_indicator_new_strips_device(&config, &strips_config, &g_led_indicator);
+      |               ^~~
+/Users/root7/iot_lab_4/main/softap_example_main.c: In function 'wifi_init_softap':
+/Users/root7/iot_lab_4/main/softap_example_main.c:94:14: error: 'wifi_ap_config_t' has no member named 'gtk_rekey_interval'
+   94 |             .gtk_rekey_interval = EXAMPLE_GTK_REKEY_INTERVAL,
+      |              ^~~~~~~~~~~~~~~~~~
+/Users/root7/iot_lab_4/main/softap_example_main.c:94:35: warning: initialized field overwritten [-Woverride-init]
+   94 |             .gtk_rekey_interval = EXAMPLE_GTK_REKEY_INTERVAL,
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/root7/iot_lab_4/main/softap_example_main.c:94:35: note: (near initialization for 'wifi_config.ap.sae_pwe_h2e')
+make[2]: *** [esp-idf/main/CMakeFiles/__idf_main.dir/softap_example_main.c.obj] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [esp-idf/main/CMakeFiles/__idf_main.dir/all] Error 2
+make: *** [all] Error 2
